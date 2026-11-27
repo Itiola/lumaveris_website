@@ -37,9 +37,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const setActive = href => allLinks.forEach(link => link.getAttribute('href') === href ? link.setAttribute('aria-current', href.includes('#') ? 'location' : 'page') : link.removeAttribute('aria-current'));
   const path = window.location.pathname;
   if (path.endsWith('about-us.html')) setActive('about-us.html');
-  else if (path.endsWith('insights.html')) setActive('insights.html');
   else if (path.endsWith('index.html') || path.endsWith('/')) {
-    const sections = ['hero', 'capabilities', 'services', 'sectors', 'insights', 'contact'].map(id => document.getElementById(id)).filter(Boolean);
+    const sections = ['hero', 'capabilities', 'services', 'sectors', 'contact'].map(id => document.getElementById(id)).filter(Boolean);
     const observer = new IntersectionObserver(entries => {
       const visible = entries.filter(entry => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
       if (visible) setActive(`index.html#${visible.target.id}`);
